@@ -9,6 +9,7 @@ import { Login } from './pages/Login';
 import { StaffList } from './pages/StaffList';
 import { StaffEditor } from './pages/StaffEditor';
 import { StaffUsers } from './pages/StaffUsers';
+import { MarketingMaterials } from './pages/MarketingMaterials';
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/staff/new" element={<ProtectedRoute><StaffEditor /></ProtectedRoute>} />
           <Route path="/staff/edit/:id" element={<ProtectedRoute><StaffEditor /></ProtectedRoute>} />
           <Route path="/staff/users" element={<ProtectedRoute adminOnly><StaffUsers /></ProtectedRoute>} />
+          <Route path="/staff/marketing" element={<ProtectedRoute><MarketingMaterials /></ProtectedRoute>} />
         </Routes>
         <Footer />
       </AuthProvider>

@@ -23,6 +23,19 @@ export interface Attachment {
   contentType: string;
 }
 
+export interface MarketingMaterial {
+  id: string;
+  title: string;
+  description: string;
+  storage_path: string;
+  file_name: string;
+  file_size: number;
+  mime_type: string;
+  uploaded_by: string | null;
+  uploaded_by_name: string;
+  created_at: string;
+}
+
 export type PostStatus = 'draft' | 'published';
 
 export interface BlogPost {

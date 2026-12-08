@@ -50,6 +50,7 @@ export function StaffList() {
           </p>
         </div>
         <div className="btn-row">
+          <Link to="/staff/marketing" className="btn btn-secondary">Marketing materials</Link>
           {isAdmin && <Link to="/staff/users" className="btn btn-secondary">Manage staff</Link>}
           <Link to="/staff/new" className="btn btn-primary">New article</Link>
         </div>

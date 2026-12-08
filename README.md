@@ -103,6 +103,21 @@ portal can never be accidentally locked).
    changes, and save again — its original publish date doesn't change.
 5. Only you (or an admin) can edit or delete your own articles.
 
+## Marketing materials (for staff)
+
+A shared library of downloadable files — logos, brochures, templates, and
+other assets — lives at **bloem-co.com/staff/marketing**, linked from the
+staff portal and the site footer (visible once you're signed in).
+
+- Any approved staff member (editor or admin) can view and download files.
+- Only an **admin** can upload or remove files, keeping the library curated.
+- Files are private — not public links — served through short-lived,
+  signed URLs generated only for signed-in staff, same security model as
+  the rest of the portal (Postgres RLS, enforced in the database).
+- Upload limit is 75MB per file (higher than blog images, since brochures
+  and short video clips are often larger); accepted types are images,
+  PDFs, Office documents, ZIPs and MP4 video.
+
 ## Security
 
 - **Every article's HTML is sanitized on the server on every save** — the

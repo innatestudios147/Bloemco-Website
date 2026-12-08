@@ -1,5 +1,9 @@
+import { Link } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
+
 export function Footer() {
   const year = new Date().getFullYear();
+  const { isStaff } = useAuth();
   return (
     <footer>
       <div className="footer-content">
@@ -25,6 +29,14 @@ export function Footer() {
             <li><a href="/privacy-policy/">Privacy Policy</a></li>
           </ul>
         </div>
+        {isStaff && (
+          <div className="footer-links">
+            <h4>Staff</h4>
+            <ul>
+              <li><Link to="/staff/marketing">Marketing Materials</Link></li>
+            </ul>
+          </div>
+        )}
       </div>
       <div className="footer-bottom"><p>© {year} Bloem Consulting Services. All rights reserved.</p></div>
     </footer>
