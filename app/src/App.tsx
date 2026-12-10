@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
 import { ProtectedRoute } from './auth/ProtectedRoute';
 import { Header } from './components/Header';
@@ -11,10 +12,23 @@ import { StaffEditor } from './pages/StaffEditor';
 import { StaffUsers } from './pages/StaffUsers';
 import { MarketingMaterials } from './pages/MarketingMaterials';
 
+// React Router keeps the browser's scroll position across client-side
+// navigations, so clicking a link far down a long page (e.g. an article
+// list) can land you scrolled to the same spot on the next page instead of
+// the top. This resets scroll to the top on every route change.
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <ScrollToTop />
         <Header />
         <Routes>
           <Route path="/blog" element={<BlogList />} />
